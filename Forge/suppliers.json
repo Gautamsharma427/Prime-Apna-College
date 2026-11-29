@@ -1,8 +1,62 @@
 [
     {
-        "ID": "SUP-101",
-        "name": "Apex Supplies Ltd.",
-        "phone": "+91-9876543210",
-        "email": "contact@apexsupplies.com"
+        "ID": "SUP001",
+        "name": "Tech Components India",
+        "phone": "+91-90000-00001",
+        "email": "sales@techcomponents.example.com"
+    },
+    {
+        "ID": "SUP002",
+        "name": "Global Electronics",
+        "phone": "+91-90000-00002",
+        "email": "contact@globalelectronics.example.com"
+    },
+    {
+        "ID": "SUP003",
+        "name": "Prime Semiconductor Solutions",
+        "phone": "+91-90000-00003",
+        "email": "orders@primesemi.example.com"
+    },
+    {
+        "ID": "SUP004",
+        "name": "Circuit House India",
+        "phone": "+91-90000-00004",
+        "email": "info@circuithouse.example.com"
+    },
+    {
+        "ID": "SUP005",
+        "name": "MicroTech Distributors",
+        "phone": "+91-90000-00005",
+        "email": "sales@microtech.example.com"
+    },
+    {
+        "ID": "SUP006",
+        "name": "Apex Hardware Supplies",
+        "phone": "+91-90000-00006",
+        "email": "support@apexhardware.example.com"
+    },
+    {
+        "ID": "SUP007",
+        "name": "NextGen Electronic Parts",
+        "phone": "+91-90000-00007",
+        "email": "orders@nextgenparts.example.com"
+    },
+    {
+        "ID": "SUP008",
+        "name": "Vertex Industrial Components",
+        "phone": "+91-90000-00008",
+        "email": "contact@vertexindustrial.example.com"
+    },
+    {
+        "ID": "SUP009",
+        "name": "Digital Supply Network",
+        "phone": "+91-90000-00009",
+        "email": "sales@digitalsupply.example.com"
+    },
+    {
+        "ID": "SUP010",
+        "name": "Orion Electronics Wholesale",
+        "phone": "+91-90000-00010",
+        "email": "info@orionelectronics.example.com"
     }
 ]

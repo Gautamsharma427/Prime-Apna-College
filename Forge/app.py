@@ -179,5 +179,16 @@ def addSuppl(data:Supplier):
 def delSupplier(id:str):
     try:
         removeSupplier(id)
-    except Exception:
+    except ValueError:
         raise HTTPException(status_code=404,detail="Supplier Not Found")
+
+@app.get("/suppliers/{id}",status_code=200)
+def indiSupplier(id):
+    found = False
+    suppliers = getSuppliers()
+    for supplier in suppliers:
+        if(supplier["ID"]==id):
+            found = True
+            return supplier
+    if not found:
+        raise HTTPException(status_code=404,detail="Supplier not Found")
