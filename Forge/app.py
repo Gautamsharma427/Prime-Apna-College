@@ -1,5 +1,5 @@
 from fastapi import FastAPI,HTTPException
-from main import PROD,getLowStockProducts,searchProduct,updateDB,getMovements,saveMovements,addSupplier,getSuppliers,removeSupplier
+from main import PROD,getLowStockProducts,searchProduct,updateDB,getMovements,saveMovements,addSupplier,getSuppliers,removeSupplier,updateSupplierDB
 from pydantic import BaseModel, Field,ConfigDict,EmailStr
 from datetime import datetime
 from typing import Literal
@@ -43,6 +43,12 @@ class Supplier(BaseModel):
     name : str
     phone : str
     email : EmailStr
+
+class Supplier_Partial(BaseModel):
+    name : str | None = None
+    phone : str | None = None
+    email : EmailStr | None = None
+
 @app.get("/products")
 def products():
     return PROD()
@@ -192,3 +198,18 @@ def indiSupplier(id):
             return supplier
     if not found:
         raise HTTPException(status_code=404,detail="Supplier not Found")
+
+@app.patch("/suppliers/{id}",status_code=200)
+def partialUpdateSupplier(id,data:Supplier_Partial):
+    data = data.model_dump(exclude_unset=True)
+    found = False
+    suppliers = getSuppliers()
+    for supplier in suppliers:
+        if(supplier["ID"]==id):
+            found = True
+            supplier.update(data)
+
+    if not found:
+        raise HTTPException(404,detail = "Supplier Not Found")
+    updateSupplierDB(suppliers)
+    return supplier

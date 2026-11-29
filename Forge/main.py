@@ -95,7 +95,11 @@ def removeSupplier(id):
 
     with open(file_path,'w') as f:
             json.dump(data,f,indent=4)
-    
+def updateSupplierDB(data):
+    file_path = Path(__file__).resolve().parent / "suppliers.json"
+    with open(file_path,"w") as f:
+        json.dump(data,f,indent=4)
+
 if __name__ == "__main__":
     try:
         file_path = Path(__file__).resolve().parent / "products.json"
