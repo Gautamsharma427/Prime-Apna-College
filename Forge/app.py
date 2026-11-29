@@ -1,5 +1,5 @@
 from fastapi import FastAPI,HTTPException
-from main import PROD,getLowStockProducts,searchProduct,updateDB,getMovements,saveMovements,addSupplier,getSuppliers,removeSupplier,updateSupplierDB
+from main import PROD,getLowStockProducts,searchProduct,updateDB,getMovements,saveMovements,addSupplier,getSuppliers,removeSupplier,updateSupplierDB,pushOrder,removeOrder,getOrders,searchOrder,updateOrderDB
 from pydantic import BaseModel, Field,ConfigDict,EmailStr
 from datetime import datetime
 from typing import Literal
@@ -49,6 +49,26 @@ class Supplier_Partial(BaseModel):
     phone : str | None = None
     email : EmailStr | None = None
 
+
+class Order(BaseModel):
+    id: str
+    supplier_id: str
+    products: list[dict]
+    status: Literal[
+        "Dispatched",
+        "Shipped",
+        "Out for Delivery",
+        "Delivered"
+    ]
+class Order_Partial(BaseModel):
+    supplier_id : str | None = None
+    products: list[dict] | None = None
+    status: Literal[ 
+        "Dispatched",
+        "Shipped",
+        "Out for Delivery",
+        "Delivered"
+    ] | None = None
 @app.get("/products")
 def products():
     return PROD()
@@ -213,3 +233,41 @@ def partialUpdateSupplier(id,data:Supplier_Partial):
         raise HTTPException(404,detail = "Supplier Not Found")
     updateSupplierDB(suppliers)
     return supplier
+
+
+@app.post("/orders") # create a order
+def createOrder(info : Order):
+    info = info.model_dump()
+    pushOrder(info)
+    return info
+
+@app.get("/orders") #list orders
+def listOrders():
+    return getOrders()
+
+@app.get("/orders/{id}") #get a specific order
+def specificOrder(id: str):
+    try:
+        return searchOrder(id)
+    except TypeError:
+        raise HTTPException(status_code=404,detail="Order Not Found")
+    
+@app.patch("/orders/{id}") #edit a order
+def editOrder(info:Order_Partial,id:str):
+    info = info.model_dump(exclude_unset=True)
+    if not info:
+        raise HTTPException(400, detail="No update data provided")
+    orders= getOrders()
+    for order in orders:
+        if order["id"] == id:
+            order.update(info)
+            updateOrderDB(orders)
+            return order
+    raise HTTPException(status_code=404,detail="Order Not Found")
+
+@app.delete("/orders/{id}",status_code=204) #delete a order
+def deleteOrder(id):
+    try:
+        removeOrder(id)
+    except TypeError:
+        raise HTTPException(status_code=404,detail="Order Not Found")

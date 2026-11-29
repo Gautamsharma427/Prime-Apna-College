@@ -100,6 +100,51 @@ def updateSupplierDB(data):
     with open(file_path,"w") as f:
         json.dump(data,f,indent=4)
 
+def pushOrder(info):
+    file_path = Path(__file__).resolve().parent/ "orders.json"
+    with open(file_path,"r") as f:
+        data = json.load(f)
+        data.append(info)
+    with open(file_path,"w") as f:
+        json.dump(data,f,indent=4)
+def getOrders():
+    file_path = Path(__file__).resolve().parent/"orders.json"
+    with open(file_path,"r") as f:
+        data = json.load(f)
+        return data
+
+def updateOrderDB(data):
+    file_path = Path(__file__).resolve().parent/"orders.json"
+    with open(file_path,"w") as f:
+        json.dump(data,f,indent=4)
+
+def removeOrder(id):
+    file_path = Path(__file__).resolve().parent/"orders.json"
+    
+    with open(file_path,"r") as f:
+        data = json.load(f)
+        found = False
+        for order in data:
+            if order["id"] == id:
+                found = True
+                data.remove(order)
+                updateOrderDB(data)
+                return
+        if not found:
+            raise TypeError
+        
+def searchOrder(id):
+    file_path = Path(__file__).resolve().parent/"orders.json"
+    with open(file_path,"r") as f:
+        data = json.load(f)
+        
+        for order in data:
+            if order["id"] == id:
+                return order
+    raise TypeError
+            
+
+
 if __name__ == "__main__":
     try:
         file_path = Path(__file__).resolve().parent / "products.json"
