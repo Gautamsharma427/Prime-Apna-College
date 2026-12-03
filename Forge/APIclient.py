@@ -1,14 +1,13 @@
 import requests
 
-url = "http://127.0.0.1:8000/suppliers/SUP001"
+url = "http://127.0.0.1:8000/login"
 payload = {
-  "name": "Apex Supplies L.",
-  "phone": "+91-9876543210",
-  "email": "contact@apexsupplies.com"
+  "user_id":"johnn",
+  "password":"john@32"
 }
 
 # Using the 'json' parameter automatically sets the Content-Type header
-response = requests.patch(url,json=payload)
+response = requests.post(url,json=payload)
 
 print(response.status_code)
 try:

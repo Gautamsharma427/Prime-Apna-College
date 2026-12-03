@@ -1,9 +1,19 @@
 from fastapi import FastAPI,HTTPException
-from main import PROD,getLowStockProducts,searchProduct,updateDB,getMovements,saveMovements,addSupplier,getSuppliers,removeSupplier,updateSupplierDB,pushOrder,removeOrder,getOrders,searchOrder,updateOrderDB
+from main import PROD,getLowStockProducts,searchProduct,updateDB,getMovements,saveMovements,addSupplier,getSuppliers,removeSupplier,updateSupplierDB,pushOrder,removeOrder,getOrders,searchOrder,updateOrderDB,addUser,checkUser
 from pydantic import BaseModel, Field,ConfigDict,EmailStr
 from datetime import datetime
 from typing import Literal
 app = FastAPI()
+
+class User(BaseModel):
+    user_id : str
+    password: str
+    name    : str
+    email   : EmailStr
+
+class User_login(BaseModel):
+    user_id : str
+    password: str
 
 class Product(BaseModel):
     model_config = ConfigDict(str_strip_whitespace = True)
@@ -271,3 +281,17 @@ def deleteOrder(id):
         removeOrder(id)
     except TypeError:
         raise HTTPException(status_code=404,detail="Order Not Found")
+
+@app.post("/register")
+def Register(user:User):
+    user = user.model_dump()
+    addUser(user)
+    return "Registration Successful"
+
+@app.post("/login")
+def Login(user:User_login):
+    user = user.model_dump()
+    if(checkUser(user)):
+        return "Login Successful"
+    else:
+        return "Invalid Username or Password"

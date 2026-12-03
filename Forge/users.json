@@ -1,0 +1,14 @@
+[
+    {
+        "user_id": "n23",
+        "password": "23Kli",
+        "name": "Name",
+        "email": "This@gmail.com"
+    },
+    {
+        "user_id": "john",
+        "password": "john@32",
+        "name": "John Wick",
+        "email": "contact@apexsupplies.com"
+    }
+]

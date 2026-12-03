@@ -142,7 +142,29 @@ def searchOrder(id):
             if order["id"] == id:
                 return order
     raise TypeError
-            
+
+def addUser(user):
+    file_path = Path(__file__).resolve().parent / "users.json"
+    with open(file_path,"r") as f:
+        data = json.load(f)
+        data.append(user)
+    with open(file_path,'w') as f:
+        json.dump(data,f,indent=4)
+
+def checkUser(user):
+    file_path = Path(__file__).resolve().parent / "users.json"
+    with open(file_path,"r") as f:
+        data = json.load(f)
+    for account in data:
+        if(user["user_id"]==account["user_id"]):
+            # Username Matched
+            if(user["password"]==account["password"]):
+                # Password Matched
+                return True
+            else:
+                # Password Didn't Match
+                return False
+    return False
 
 
 if __name__ == "__main__":
